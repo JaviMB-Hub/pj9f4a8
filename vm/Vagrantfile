@@ -1,0 +1,23 @@
+Vagrant.configure("2") do |config|
+
+  config.vm.box = "debian/bookworm64"
+  config.vm.hostname = "pj9f4a8-jameba.fjeclot.local"
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "pj9f4a8_jameba"
+    vb.memory = "3072"
+    vb.cpus = 3
+  end
+
+  config.vm.network "public_network"
+
+  config.vm.synced_folder "../projectes", "/home/vagrant/projectes"
+
+  config.vm.provision "shell", inline: <<-SHELL
+    apt update
+    apt install -y net-tools whois aptitude ca-certificates curl gnupg lsb-release
+    curl -fsSL https://get.docker.com | sh
+    usermod -aG docker vagrant
+  SHELL
+
+end
